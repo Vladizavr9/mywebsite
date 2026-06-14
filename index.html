@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vladislav | Modern English Tutor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for 2026 Modern Aesthetic */
+        :root {
+            --bg-color: #050507;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent-1: #00f2fe;
+            --accent-2: #4facfe;
+            --accent-3: #8a2be2;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.1;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Ambient Glow Effects (The "Modern" Touch) */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(138,43,226,0.15) 0%, rgba(0,242,254,0) 70%);
+            border-radius: 50%;
+            top: -200px;
+            left: -200px;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .ambient-glow.right {
+            top: 40%;
+            right: -300px;
+            left: auto;
+            background: radial-gradient(circle, rgba(0,242,254,0.1) 0%, rgba(0,0,0,0) 70%);
+        }
+
+        /* Typography Utilities */
+        .text-gradient {
+            background: linear-gradient(to right, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Language Toggle Setup */
+        .ru { display: none; }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 7, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .lang-switch {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .lang-switch:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 30px;
+            color: var(--accent-1);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 90%;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px -10px var(--accent-3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px -10px var(--accent-3);
+        }
+
+        /* Image Styling */
+        .image-wrapper {
+            position: relative;
+            border-radius: 30px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.01));
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+        }
+
+        /* Bento Box Grid (Features & Info) */
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .bento-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .bento-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-1);
+        }
+
+        .bento-card.large {
+            grid-column: span 2;
+        }
+
+        /* Portfolio / Links */
+        .portfolio-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .portfolio-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+
+        .portfolio-link:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--accent-2);
+            padding-left: 25px;
+        }
+
+        /* Feedback Image Section */
+        .feedback-section img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            margin: 0 auto;
+            display: block;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Footer / Contact */
+        footer {
+            background: rgba(0,0,0,0.5);
+            padding: 80px 0 40px;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .contact-box {
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        
+        .whatsapp-number {
+            font-size: 2.5rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            margin: 20px 0;
+            display: block;
+            color: #25D366; /* WhatsApp color */
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 120px;
+            }
+            .hero-subtitle {
+                margin: 0 auto 40px;
+            }
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .bento-card.large {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow right"></div>
+
+    <nav>
+        <div class="logo">Vlad.<span class="text-gradient">English</span></div>
+        <button class="lang-switch" onclick="toggleLanguage()">EN / RU</button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text reveal">
+                <div class="hero-badge">
+                    <span class="en">Zoom Classes • Reasonable Price</span>
+                    <span class="ru">Уроки в Zoom • Доступная цена</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="en">Upgrade Your English <span class="text-gradient">Naturally</span></span>
+                    <span class="ru">Прокачай английский <span class="text-gradient">Естественно</span></span>
+                </h1>
+                <p class="hero-subtitle">
+                    <span class="en">Hi, I'm Vladislav. I provide 1-on-1 private lessons with a personal approach. Enjoy a cozy, friendly atmosphere while we focus entirely on your results.</span>
+                    <span class="ru">Привет, я Владислав. Я провожу индивидуальные уроки с личным подходом. Наслаждайтесь уютной и дружелюбной атмосферой, пока мы работаем на ваш результат.</span>
+                </p>
+                <p class="hero-subtitle" style="color: var(--text-main); font-weight: 600; margin-top: -20px;">
+                    <span class="en">🎁 First lesson is ALWAYS free of charge!</span>
+                    <span class="ru">🎁 Первый урок ВСЕГДА бесплатно!</span>
+                </p>
+                <a href="https://wa.me/573019120913" class="btn-primary">
+                    <span class="en">Book Free Trial via WhatsApp</span>
+                    <span class="ru">Записаться бесплатно в WhatsApp</span>
+                </a>
+            </div>
+            <div class="hero-image reveal" style="transition-delay: 0.2s;">
+                <div class="image-wrapper">
+                    <!-- TEACHER PHOTO 1.png -->
+                    <img src="1.png" alt="Vladislav - English Teacher">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE ME (BENTO GRID) -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <h2 class="section-title reveal">
+                <span class="en">The Perfect Learning <span class="text-gradient">Experience</span></span>
+                <span class="ru">Идеальный формат <span class="text-gradient">Обучения</span></span>
+            </h2>
+            
+            <div class="bento-grid">
+                <div class="bento-card reveal">
+                    <h3>🤝 <span class="en">Cozy Atmosphere</span><span class="ru">Уютная атмосфера</span></h3>
+                    <p class="en">No pressure, no stress. Learn in a friendly, comfortable environment where making mistakes is just part of the journey.</p>
+                    <p class="ru">Без давления и стресса. Учитесь в дружелюбной обстановке, где ошибки — это просто часть пути к успеху.</p>
+                </div>
+
+                <div class="bento-card reveal" style="transition-delay: 0.1s;">
+                    <h3>🎯 <span class="en">Personal Approach</span><span class="ru">Личный подход</span></h3>
+                    <p class="en">Every lesson is tailored to your unique goals, interests, and learning speed. You are the priority.</p>
+                    <p class="ru">Каждый урок адаптируется под ваши уникальные цели, интересы и скорость обучения. Вы — приоритет.</p>
+                </div>
+
+                <div class="bento-card reveal" style="transition-delay: 0.2s;">
+                    <h3>🚀 <span class="en">Aiming at Results</span><span class="ru">Нацеленность на результат</span></h3>
+                    <p class="en">We don't just talk; we progress. Track your improvement and achieve your language goals systematically.</p>
+                    <p class="ru">Мы не просто болтаем; мы прогрессируем. Отслеживайте свои успехи и достигайте целей систематически.</p>
+                </div>
+
+                <div class="bento-card large reveal">
+                    <h3>🎓 <span class="en">Professional Background</span><span class="ru">Профессиональный опыт</span></h3>
+                    <p class="en" style="color: var(--text-muted); margin-bottom: 10px;">Over 5 Years of Experience | Bachelor of Arts in Philology | TEFL/TESOL Certified (A-Distinction)</p>
+                    <p class="en">I have successfully taught students ranging from 5 to 60 years old. From state schools to international online academies, my communicative-based approach ensures high student retention and engagement.</p>
+                    
+                    <p class="ru" style="color: var(--text-muted); margin-bottom: 10px;">Более 5 лет опыта | Бакалавр филологии | Сертификат TEFL/TESOL (Отличие 'A')</p>
+                    <p class="ru">Я успешно обучаю студентов от 5 до 60 лет. От государственных школ до международных онлайн-академий, мой коммуникативный подход гарантирует вовлеченность и отличные результаты.</p>
+                </div>
+
+                <div class="bento-card reveal">
+                    <h3>💻 <span class="en">Smart Learning</span><span class="ru">Современный формат</span></h3>
+                    <p class="en">Lessons held on Zoom using modern multimedia resources. High quality at a very reasonable price.</p>
+                    <p class="ru">Уроки проходят в Zoom с использованием современных мультимедийных ресурсов. Высокое качество по разумной цене.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEEDBACK SECTION -->
+    <section class="section-padding" style="background: rgba(255,255,255,0.01);">
+        <div class="container reveal">
+            <h2 class="section-title">
+                <span class="en">Proven <span class="text-gradient">Excellence</span></span>
+                <span class="ru">Подтвержденное <span class="text-gradient">Качество</span></span>
+            </h2>
+            <div style="text-align: center; margin-bottom: 40px;">
+                <p class="en" style="color: var(--text-muted);">100% Score on TEFL Lesson Planning Assignment</p>
+                <p class="ru" style="color: var(--text-muted);">100% балл за составление плана урока TEFL</p>
+            </div>
+            
+            <div class="image-wrapper feedback-section" style="max-width: 600px; margin: 0 auto;">
+                <!-- FEEDBACK PHOTO 2.png -->
+                <img src="2.png" alt="100% Score Feedback">
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO LINKS -->
+    <section class="section-padding">
+        <div class="container" style="max-width: 800px;">
+            <h2 class="section-title reveal">
+                <span class="en">My <span class="text-gradient">Portfolio</span></span>
+                <span class="ru">Мое <span class="text-gradient">Портфолио</span></span>
+            </h2>
+            
+            <div class="portfolio-list">
+                <a href="https://drive.google.com/file/d/1fXkGdyiYr7iPKqvNXKwMjiDIVSEM-X_J/view?usp=drive_link" target="_blank" class="portfolio-link reveal">
+                    <div>
+                        <h4 class="en" style="font-size: 1.2rem; margin-bottom: 5px;">🎬 Video Business Card</h4>
+                        <h4 class="ru" style="font-size: 1.2rem; margin-bottom: 5px;">🎬 Видеовизитка</h4>
+                        <span class="en" style="color: var(--text-muted); font-size: 0.9rem;">Meet me in person</span>
+                        <span class="ru" style="color: var(--text-muted); font-size: 0.9rem;">Давайте познакомимся</span>
+                    </div>
+                    <span>➔</span>
+                </a>
+
+                <a href="https://drive.google.com/file/d/12pbQ5TXMOnwOgsmclljF1KBjUuOZQddt/view?usp=drive_link" target="_blank" class="portfolio-link reveal" style="transition-delay: 0.1s;">
+                    <div>
+                        <h4 class="en" style="font-size: 1.2rem; margin-bottom: 5px;">📜 TEFL/TESOL Certificate</h4>
+                        <h4 class="ru" style="font-size: 1.2rem; margin-bottom: 5px;">📜 Сертификат TEFL/TESOL</h4>
+                        <span class="en" style="color: var(--text-muted); font-size: 0.9rem;">View my credentials</span>
+                        <span class="ru" style="color: var(--text-muted); font-size: 0.9rem;">Посмотреть квалификацию</span>
+                    </div>
+                    <span>➔</span>
+                </a>
+
+                <a href="https://www.dropbox.com/scl/fi/hbdr5e4fykxtvqckjd9md/lv_0_20250928170044.mp4?rlkey=8a5o90tz7e2baw1ml6kjb9e5q&st=jov2lruw&dl=0" target="_blank" class="portfolio-link reveal" style="transition-delay: 0.2s;">
+                    <div>
+                        <h4 class="en" style="font-size: 1.2rem; margin-bottom: 5px;">🖥️ Lesson Clip</h4>
+                        <h4 class="ru" style="font-size: 1.2rem; margin-bottom: 5px;">🖥️ Фрагмент урока</h4>
+                        <span class="en" style="color: var(--text-muted); font-size: 0.9rem;">Watch me teach</span>
+                        <span class="ru" style="color: var(--text-muted); font-size: 0.9rem;">Посмотреть, как я преподаю</span>
+                    </div>
+                    <span>➔</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & CONTACT -->
+    <footer>
+        <div class="container reveal">
+            <div class="contact-box">
+                <h2 style="font-size: 2.5rem; margin-bottom: 10px;">
+                    <span class="en">Ready to <span class="text-gradient">Start?</span></span>
+                    <span class="ru">Готовы <span class="text-gradient">Начать?</span></span>
+                </h2>
+                <p style="color: var(--text-muted);">
+                    <span class="en">Drop me a message on WhatsApp. First lesson is always FREE!</span>
+                    <span class="ru">Напишите мне в WhatsApp. Первый урок всегда БЕСПЛАТНЫЙ!</span>
+                </p>
+                
+                <a href="https://wa.me/573019120913" class="whatsapp-number text-gradient" style="background: linear-gradient(to right, #25D366, #128C7E); -webkit-background-clip: text;">
+                    +57 301 9120913
+                </a>
+                
+                <a href="https://wa.me/573019120913" class="btn-primary" style="margin-top: 20px;">
+                    <span class="en">Message on WhatsApp</span>
+                    <span class="ru">Написать в WhatsApp</span>
+                </a>
+            </div>
+            
+            <p style="color: rgba(255,255,255,0.2); font-size: 0.9rem;">© 2026 Vladislav English Lessons. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Language Toggle Logic
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            const enElements = document.querySelectorAll('.en');
+            const ruElements = document.querySelectorAll('.ru');
+            
+            if (currentLang === 'en') {
+                enElements.forEach(el => el.style.display = 'none');
+                ruElements.forEach(el => el.style.display = 'inline-block'); // or block depending on element, inline-block is safest for spans
+                // Fix block level elements
+                document.querySelectorAll('p.ru').forEach(el => el.style.display = 'block');
+                document.querySelectorAll('div.ru').forEach(el => el.style.display = 'block');
+                currentLang = 'ru';
+            } else {
+                ruElements.forEach(el => el.style.display = 'none');
+                enElements.forEach(el => el.style.display = 'inline-block');
+                // Fix block level elements
+                document.querySelectorAll('p.en').forEach(el => el.style.display = 'block');
+                document.querySelectorAll('div.en').forEach(el => el.style.display = 'block');
+                currentLang = 'en';
+            }
+            
+            // Fix heading displays
+            document.querySelectorAll('h1 .en, h1 .ru, h2 .en, h2 .ru, h3 .en, h3 .ru, h4 .en, h4 .ru').forEach(el => {
+                if(el.style.display !== 'none') el.style.display = 'inline';
+            });
+        }
+
+        // Setup correct initial block displays for the default EN lang
+        document.querySelectorAll('p.en').forEach(el => el.style.display = 'block');
+        document.querySelectorAll('div.en').forEach(el => el.style.display = 'block');
+
+        // Scroll Animation Logic (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+        
+        // Trigger initial check for elements already in view
+        setTimeout(() => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if(rect.top < window.innerHeight) {
+                    el.classList.add('active');
+                }
+            });
+        }, 100);
+    </script>
+
+</body>
+</html>
